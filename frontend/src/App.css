@@ -1,34 +1,166 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* App shell layout */
+.app-shell {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.left-rail {
+  background: var(--surface);
+  border-right: 1px solid var(--border-c);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 8px;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.rail-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-fg);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: color 75ms, background-color 75ms, border-color 75ms;
+}
+.rail-btn:hover { color: var(--primary); background: rgba(0,255,65,0.06); }
+.rail-btn.active { color: var(--primary); background: rgba(0,255,65,0.10); border-left-color: var(--primary); }
+
+.title-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-c);
+  background: var(--surface);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
 }
 
-.App-link {
-    color: #61dafb;
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.page-body { flex: 1; overflow: auto; }
+
+/* Chat */
+.chat-scroll { padding: 20px 24px; }
+.msg { margin-bottom: 20px; max-width: 900px; }
+.msg .head {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted-fg);
+  text-transform: uppercase;
+  margin-bottom: 6px;
 }
+.msg.user .head { color: var(--accent); }
+.msg .body { white-space: pre-wrap; font-size: 14px; line-height: 1.55; color: var(--text); }
+
+.chat-input-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--border-c);
+  padding: 12px 20px;
+  background: var(--surface);
+}
+.chat-input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border-c);
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  min-height: 44px;
+  max-height: 160px;
+}
+.chat-input:focus { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+
+.prompt-prefix {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--primary);
+  padding: 10px 10px 0 0;
+}
+
+/* Command library rows */
+.cmd-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 120px;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(0,255,65,0.08);
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 75ms;
+}
+.cmd-row:hover { background: rgba(0,255,65,0.05); }
+.cmd-name { color: var(--primary); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+.cmd-desc { color: var(--text); font-size: 13px; }
+.cmd-cat  { color: var(--muted-fg); font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; }
+
+.section-h {
+  padding: 10px 20px;
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border-c);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  background: var(--surface);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-c);
+  border-left: 4px solid transparent;
+  padding: 14px 16px;
+  transition: border-color 75ms;
+}
+.card:hover { border-color: rgba(0,255,65,0.55); border-left-color: var(--primary); }
+
+.tag-chip {
+  display: inline-block;
+  border: 1px solid rgba(0,255,65,0.35);
+  color: var(--primary);
+  background: rgba(0,255,65,0.06);
+  padding: 1px 6px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-right: 6px;
+}
+
+.input-flat {
+  background: transparent;
+  border: 1px solid var(--border-c);
+  color: var(--text);
+  padding: 8px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+}
+.input-flat:focus { border-color: var(--primary); }
+
+/* Dialog overrides for terminal look */
+[role="dialog"] { border-radius: 0 !important; }
+
+/* Sonner terminal look */
+[data-sonner-toaster] { --normal-bg: #050505; --normal-text: #E0F8E8; --normal-border: #00FF41; }
