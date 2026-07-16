@@ -110,23 +110,11 @@ async def chat(req: ChatRequest):
         "created_at": datetime.now(timezone.utc).isoformat(),
     })
 
-    # Load prior history for context
-    history_docs = await db.messages.find(
-        {"session_id": req.session_id}, {"_id": 0, "role": 1, "content": 1}
-    ).sort("created_at", 1).to_list(200)
-
     llm = LlmChat(
         api_key=EMERGENT_LLM_KEY,
         session_id=req.session_id,
         system_message=SYSTEM_PROMPT,
     ).with_model("anthropic", "claude-sonnet-4-6")
-
-    # Replay history into the chat (excluding the current user message we just stored)
-    prior = history_docs[:-1]
-    for h in prior:
-        if h["role"] == "user":
-            # feed into internal history via a low-cost path: just append via send/stream
-            pass  # LlmChat maintains history internally per session — we let it start fresh
 
     async def event_gen():
         assistant_buf: list[str] = []
