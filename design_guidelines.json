@@ -1,0 +1,119 @@
+{
+  "theme": "dark",
+  "archetype": "RETRO-FUTURISM (The Terminal Look)",
+  "typography": {
+    "fonts": [
+      {
+        "name": "Share Tech Mono",
+        "usage": "Headings, primary navigation, aggressive typography",
+        "import_url": "https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
+      },
+      {
+        "name": "JetBrains Mono",
+        "usage": "Body, code blocks, form inputs, generic text",
+        "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap"
+      }
+    ],
+    "hierarchy": {
+      "h1": "font-['Share_Tech_Mono'] text-4xl sm:text-5xl tracking-tighter uppercase",
+      "h2": "font-['Share_Tech_Mono'] text-2xl sm:text-3xl tracking-tight uppercase",
+      "h3": "font-['Share_Tech_Mono'] text-xl sm:text-2xl uppercase",
+      "h4": "font-['Share_Tech_Mono'] text-lg sm:text-xl",
+      "body": "font-['JetBrains_Mono'] text-sm md:text-base leading-relaxed tracking-tight",
+      "code": "font-['JetBrains_Mono'] text-xs text-primary bg-primary/10 px-1 py-0.5 rounded-none",
+      "label": "font-['JetBrains_Mono'] text-xs tracking-[0.2em] uppercase text-muted-foreground"
+    }
+  },
+  "colors": {
+    "background": "#050505",
+    "surface": "#0C0F0C",
+    "surface_hover": "#111711",
+    "border": "#00FF4140", 
+    "primary": "#00FF41",
+    "primary_hover": "#00D636",
+    "secondary": "#0A2210",
+    "secondary_foreground": "#00FF41",
+    "muted": "#1A221C",
+    "muted_foreground": "#4DAA62",
+    "accent": "#FFB000",
+    "accent_foreground": "#050505",
+    "danger": "#FF3366",
+    "text_primary": "#E0F8E8",
+    "text_secondary": "#00FF41"
+  },
+  "visual_enhancers": {
+    "textures": [
+      "CRT Scanlines: Add a fixed overlay with repeating linear gradients to simulate scanlines on the screen. E.g., background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.1) 2px, rgba(0, 0, 0, 0.1) 4px)",
+      "Text Glow: Add a subtle text-shadow to primary headings and terminal text. E.g., drop-shadow-[0_0_8px_rgba(0,255,65,0.4)]"
+    ],
+    "surface_strategies": [
+      "Hard Edges: Absolutely NO border-radius for primary UI elements. All borders should be sharp (rounded-none).",
+      "Visible Grids: Expose the skeleton of the UI using border-r and border-b in the layout panels to create a 'technical' look.",
+      "Blinking Cursor: For inputs and active terminal states, implement a CSS keyframe animation for a blinking block cursor '█'."
+    ],
+    "shadows": "No ambient soft shadows. Use sharp, solid offsets (e.g., 2px 2px 0px #00FF41) or text/box glows instead of traditional elevation.",
+    "icons": "lucide-react. Render icons with sharp lines and high contrast. Do not use soft or rounded icon styles. Default to the primary neon green (#00FF41)."
+  },
+  "layouts": {
+    "app_structure": "IDE-Style Split Panel layout using a full height/width (h-screen w-full) CSS Grid/Flexbox.",
+    "zones": {
+      "left_rail": "w-16 flex-col border-r border-primary/30 bg-surface flex items-center py-4 space-y-6",
+      "secondary_sidebar": "w-64 border-r border-primary/30 bg-background hidden md:block",
+      "main_content": "flex-1 flex flex-col relative bg-background overflow-hidden",
+      "right_rail": "w-72 border-l border-primary/30 bg-surface hidden lg:flex flex-col"
+    },
+    "spacing": "Generous inner padding for reading content (p-6 to p-12), but tight structural packing (gap-1 or gap-0) for layout panels.",
+    "alignment": "Left-align text rigidly. Terminal interfaces never center-align content unless it is an explicit error screen."
+  },
+  "components": {
+    "buttons": "Sharp corners (rounded-none). Transparent background with 1px solid primary border, primary text. On hover: bg-primary text-background. Add a subtle glitch or instant color snap transition.",
+    "inputs": "Flat. bg-transparent, border-b border-primary/50 (no full borders). Focus: border-primary, outline-none. Font must be JetBrains Mono. Prefix with '>_ '.",
+    "cards": "Square corners. bg-surface. 1px solid border-primary/20. Hover: border-primary/60. Left thick accent border (border-l-4) to indicate active/selected state.",
+    "badges": "Square corners. text-xs tracking-widest uppercase. bg-primary/10 text-primary border border-primary/30.",
+    "dialogs": "Strictly square. border border-primary bg-background. Include an ASCII or structural header bar with 'X' button.",
+    "navigation": "Icon-driven left rail. Active state: text-primary bg-primary/10 border-r-2 border-primary. Inactive state: text-muted-foreground.",
+    "command_terminal": "The chat/command input should feel like a real CMD/Powershell window. Prefix lines with path or prompt symbol. Use green/amber text for outputs."
+  },
+  "motion": {
+    "transitions": "Instant or very fast (duration-75). Terminal UIs should feel snappy, not smooth. Avoid bouncy physics.",
+    "animations": [
+      "Blinking Cursor: Infinite step-end animation on terminal inputs.",
+      "Data Rain / Decrypt effect: On loading states or generating AI scripts, scramble the text before revealing it."
+    ],
+    "accessibility": "Respect prefers-reduced-motion. Ensure glow effects don't reduce text legibility (maintain high contrast against #050505)."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjB0ZXJtaW5hbCUyMGdyZWVuJTIwY29kZXxlbnwwfHx8fDE3ODQxOTc0ODd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Matrix movie still green code rain",
+      "category": "background",
+      "instruction": "Use as a very low opacity (10-15%) background image for the 'Bridge Status' right rail, or the empty state of the 'Script Vault' to reinforce the hacker/cyberpunk aesthetic. Apply mix-blend-mode: screen."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1623910270913-3e0294a1c765?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxyZXRybyUyMGNvbXB1dGVyJTIwY3J0JTIwc2NyZWVufGVufDB8fHx8MTc4NDE5NzQ5M3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Retro CRT Monitor",
+      "category": "empty_state",
+      "instruction": "Use in the command library or contacts manager when no results are found. Apply grayscale and a green tint (via CSS filters or overlay) to match the terminal theme."
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Build the application as a highly responsive dashboard with a strict, brutalist dark terminal aesthetic. DO NOT use generic Vercel/Stripe gradients or rounded corners.",
+    "Ensure all fonts are successfully imported from Google Fonts (Share Tech Mono and JetBrains Mono) in the index.css or App.css file.",
+    "Implement the layout as an IDE split-panel: Left Rail (Icons), Inner Sidebar (Categories/Lists), Main Area (Chat/Terminal), Right Rail (Bridge Status).",
+    "For the AI Chat, simulate a terminal. The input should sit at the bottom. Generated scripts should be wrapped in syntax-highlighted code blocks with a 'Copy to Clipboard' and 'Save to Vault' action.",
+    "For the Command Library, display the 100+ commands in a dense, scannable table or grid (High Density Grid pattern). Every pixel must be utilized. Use sharp borders (border-collapse).",
+    "Add an animated blinking block cursor (█) next to active inputs.",
+    "The Bridge Status panel should have active/inactive indicators (e.g., blinking green dot for 'Bridge Connected', red for disconnected).",
+    "Customize Shadcn components (if used) to strip away all border-radius (use rounded-none), remove soft box-shadows, and replace them with sharp 1px borders and text glows.",
+    "Implement CSS Scanlines globally on the body or main container using repeating-linear-gradient, set to pointer-events-none and low opacity."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "NEVER use generic placeholder text or generic AI emoji icons (🤖🧠). Use Lucide icons with sharp styling.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Create depth through border grids and overlapping solid backgrounds, NOT via soft drop-shadows or glassmorphism.",
+    "You MUST NOT apply universal transition. Eg: transition: all. Use specific transitions like transition-colors.",
+    "You MUST NOT center align the app container. Align content to the top-left, true to a terminal.",
+    "Every interactive element MUST include a data-testid attribute (e.g., data-testid='chat-submit-btn').",
+    "Use sonner for toasts, but override the default styles to make them look like terminal system alerts (square, black background, green border)."
+  ]
+}
